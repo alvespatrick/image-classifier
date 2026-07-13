@@ -2,14 +2,14 @@ from torch.utils.data import Dataset
 from torchvision import datasets
 from typing import Optional, Callable
 
-class CIFAR10Dataset(Dataset):
+class DatasetTransformer(Dataset):
     def __init__(
         self, 
         root: str = "../data", 
         train: bool = True, 
         transform: Optional[Callable] = None, 
         target_transform: Optional[Callable] = None, 
-        download: bool = False
+        download: bool = True
     ):
         self.transform = transform
         self.target_transform = target_transform
